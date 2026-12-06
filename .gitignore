@@ -1,0 +1,15 @@
+# Python / Django
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Editor y sistema
+.vscode/
+.DS_Store
+Thumbs.db
