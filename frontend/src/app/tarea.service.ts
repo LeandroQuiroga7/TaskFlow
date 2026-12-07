@@ -11,10 +11,10 @@ export class TareaService {
   constructor(private http: HttpClient) {}
 
   getTareas(): Observable<any> {
-    return this.http.get(apiUrl);
+    return this.http.get(this.apiUrl);
   }
 
   crearTarea(tarea: any): Observable<any> {
-    return this.http.post(apiUrl, tarea);
+    return this.http.post(this.apiUrl, tarea);
   }
 }
