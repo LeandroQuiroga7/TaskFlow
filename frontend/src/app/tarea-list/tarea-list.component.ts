@@ -15,6 +15,11 @@ export class TareaListComponent implements OnInit {
   nuevaDescripcion = '';
   error = '';
 
+  editandoId: number | null = null;
+  editTitulo = '';
+  editDescripcion = '';
+  editCompletada = false;
+
   constructor(private tareaService: TareaService) {}
 
   ngOnInit(): void {
@@ -47,6 +52,71 @@ export class TareaListComponent implements OnInit {
       },
        error: () => {
         this.error = 'No se pudo crear la tarea';
+      }
+    });
+  }
+
+  iniciarEdicion(tarea: any): void {
+    this.editandoId = tarea.id;
+    this.editTitulo = tarea.titulo;
+    this.editDescripcion = tarea.descripcion;
+    this.editCompletada = tarea.completada;
+    this.error = '';
+  }
+
+  cancelarEdicion(): void {
+    this.editandoId = null;
+    this.error = '';
+  }
+
+  guardarEdicion(tarea: any): void {
+    if (!this.editTitulo.trim()) {
+      this.error = 'El título es obligatorio';
+      return;
+    }
+
+    const datos = {
+      titulo: this.editTitulo,
+      descripcion: this.editDescripcion,
+      completada: this.editCompletada
+    };
+
+    this.tareaService.actualizarTarea(tarea.id, datos).subscribe({
+      next: () => {
+        this.editandoId = null;
+        this.error = '';
+        this.cargarTareas();
+      },
+      error: () => {
+        this.error = 'No se pudo modificar la tarea';
+      }
+    });
+  }
+
+  cambiarEstado(tarea: any): void {
+    this.tareaService.cambiarEstado(tarea.id, !tarea.completada).subscribe({
+      next: () => {
+        this.error = '';
+        this.cargarTareas();
+      },
+      error: () => {
+        this.error = 'No se pudo cambiar el estado de la tarea';
+      }
+    });
+  }
+
+  eliminarTarea(tarea: any): void {
+    if (!confirm(`¿Eliminar la tarea "${tarea.titulo}"?`)) {
+      return;
+    }
+
+    this.tareaService.eliminarTarea(tarea.id).subscribe({
+      next: () => {
+        this.error = '';
+        this.cargarTareas();
+      },
+      error: () => {
+        this.error = 'No se pudo eliminar la tarea';
       }
     });
   }

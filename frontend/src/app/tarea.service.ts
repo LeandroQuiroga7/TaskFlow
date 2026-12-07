@@ -17,4 +17,16 @@ export class TareaService {
   crearTarea(tarea: any): Observable<any> {
     return this.http.post(this.apiUrl, tarea);
   }
+
+  actualizarTarea(id: number, tarea: any): Observable<any> {
+    return this.http.put(`${this.apiUrl}${id}/`, tarea);
+  }
+
+  cambiarEstado(id: number, completada: boolean): Observable<any> {
+    return this.http.patch(`${this.apiUrl}${id}/`, { completada });
+  }
+
+  eliminarTarea(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}${id}/`);
+  }
 }
