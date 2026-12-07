@@ -11,6 +11,26 @@
 
 <ul>
   <li *ngFor="let tarea of tareas">
-    {{ tarea.titulo }} - {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+    <ng-container *ngIf="editandoId !== tarea.id; else modoEdicion">
+      <strong>{{ tarea.titulo }}</strong> - {{ tarea.completada ? 'Completada' : 'Pendiente' }}
+      <br>
+      {{ tarea.descripcion }}
+      <br>
+      <button (click)="cambiarEstado(tarea)">
+        {{ tarea.completada ? 'Marcar pendiente' : 'Marcar completada' }}
+      </button>
+      <button (click)="iniciarEdicion(tarea)">Editar</button>
+      <button (click)="eliminarTarea(tarea)">Eliminar</button>
+    </ng-container>
+
+    <ng-template #modoEdicion>
+      <input type="text" placeholder="Título" [(ngModel)]="editTitulo" maxlength="100">
+      <input type="text" placeholder="Descripción" [(ngModel)]="editDescripcion">
+      <label>
+        <input type="checkbox" [(ngModel)]="editCompletada"> Completada
+      </label>
+      <button (click)="guardarEdicion(tarea)">Guardar</button>
+      <button (click)="cancelarEdicion()">Cancelar</button>
+    </ng-template>
   </li>
 </ul>
