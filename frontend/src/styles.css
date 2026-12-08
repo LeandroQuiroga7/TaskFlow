@@ -1,0 +1,25 @@
+:root {
+  --color-fondo: #f3f4f6;
+  --color-tarjeta: #ffffff;
+  --color-texto: #1f2937;
+  --color-suave: #6b7280;
+  --color-borde: #d1d5db;
+  --color-primario: #2563eb;
+  --color-primario-oscuro: #1d4ed8;
+  --color-completada: #16a34a;
+  --color-pendiente: #f59e0b;
+  --color-peligro: #dc2626;
+  --color-peligro-oscuro: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}

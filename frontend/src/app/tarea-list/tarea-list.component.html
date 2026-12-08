@@ -1,0 +1,49 @@
+<main class="contenedor">
+  <h1>Gestión de tareas - TaskFlow</h1>
+
+  <section class="tarjeta">
+    <h2>Nueva tarea</h2>
+    <div class="formulario">
+      <input type="text" placeholder="Título" [(ngModel)]="nuevoTitulo" maxlength="100">
+      <input type="text" placeholder="Descripción" [(ngModel)]="nuevaDescripcion">
+      <button class="btn-primario" (click)="agregarTarea()">Agregar</button>
+    </div>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section>
+    <h2>Tareas</h2>
+
+    <ul>
+      <li *ngFor="let tarea of tareas" [class.completada]="tarea.completada">
+        <ng-container *ngIf="editandoId !== tarea.id; else modoEdicion">
+          <div class="titulo-fila">
+            <strong>{{ tarea.titulo }}</strong>
+            <span class="estado">{{ tarea.completada ? 'Completada' : 'Pendiente' }}</span>
+          </div>
+
+          <p class="descripcion" *ngIf="tarea.descripcion">{{ tarea.descripcion }}</p>
+          <div class="acciones">
+            <button (click)="cambiarEstado(tarea)">
+              {{ tarea.completada ? 'Marcar pendiente' : 'Marcar completada' }}
+            </button>
+            <button (click)="iniciarEdicion(tarea)">Editar</button>
+            <button class="btn-peligro" (click)="eliminarTarea(tarea)">Eliminar</button>
+          </div>
+        </ng-container>
+
+        <ng-template #modoEdicion>
+          <div class="edicion">
+            <input type="text" placeholder="Título" [(ngModel)]="editTitulo" maxlength="100">
+            <input type="text" placeholder="Descripción" [(ngModel)]="editDescripcion">
+            <label>
+              <input type="checkbox" [(ngModel)]="editCompletada"> Completada
+            </label>
+            <button class="btn-primario" (click)="guardarEdicion(tarea)">Guardar</button>
+            <button (click)="cancelarEdicion()">Cancelar</button>
+          </div>
+        </ng-template>
+      </li>
+    </ul>
+  </section>
+</main>
