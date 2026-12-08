@@ -7,7 +7,8 @@ import { FormsModule } from '@angular/forms';
   selector: 'app-tarea-list',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './tarea-list.component.html'
+  templateUrl: './tarea-list.component.html',
+  styleUrl: './tarea-list.component.css'
 })
 export class TareaListComponent implements OnInit {
   tareas: any[] = [];
